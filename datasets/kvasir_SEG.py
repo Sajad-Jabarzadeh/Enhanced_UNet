@@ -13,10 +13,12 @@ class kvasir_SEG(Dataset):
         self.imglist = []
         self.gtlist = []
 
-        datalist = os.listdir(osp.join(data_path, 'images'))
+        datalist = os.listdir(osp.join(data_path, 'images/' + mode))
+        mask_list = os.listdir(osp.join(data_path, "masks/"+mode))
         for data in datalist:
-            self.imglist.append(osp.join(data_path+'/images', data))
-            self.gtlist.append(osp.join(data_path+'/masks', data))
+            self.imglist.append(osp.join(data_path+'/images/' + mode, data))
+        for mask_data in mask_list:
+            self.gtlist.append(osp.join(data_path+'/masks/'+mode, mask_data))
 
         if transform is None:
             if mode == 'train':
