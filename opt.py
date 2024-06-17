@@ -16,7 +16,7 @@ parse.add_argument('--test_data_dir', type=str, default='test')
 "-------------------training option-----------------------"
 parse.add_argument('--mode', type=str, default='train')
 parse.add_argument('--nEpoch', type=int, default=200)
-parse.add_argument('--batch_size', type=float, default=4)
+parse.add_argument('--batch_size', type=int, default=4)
 parse.add_argument('--num_workers', type=int, default=0)
 parse.add_argument('--use_gpu', type=bool, default=True)
 parse.add_argument('--load_ckpt', type=str, default=None)

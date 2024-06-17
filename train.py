@@ -9,6 +9,7 @@ from utils.comm import generate_model
 from utils.loss import DeepSupervisionLoss,  BceDiceLoss
 from utils.metrics import Metrics
 import torch.nn as nn
+import os
 
 
 def valid(model, valid_dataloader, total_batch):
@@ -64,6 +65,8 @@ def train():
     # train
     print('Start training')
     print('---------------------------------\n')
+    saved_path = "../drive/MyDrive/checkpoints_models"
+    os.makedirs(saved_path, exist_ok=True)
 
     for epoch in range(opt.nEpoch):
         print('------ Epoch', epoch + 1)
@@ -100,9 +103,10 @@ def train():
               % (metrics_result['recall'], metrics_result['specificity'], metrics_result['precision'],
                  metrics_result['F1'], metrics_result['F2'], metrics_result['ACC_overall'],
                  metrics_result['IoU_poly'], metrics_result['IoU_bg'], metrics_result['IoU_mean']))
+        
 
         if ((epoch + 1) % opt.ckpt_period == 0): 
-            torch.save(model.state_dict(), './checkpoints/exp' + str(opt.expID)+"/ck_{}.pth".format(epoch + 1))
+            torch.save(model.state_dict(), os.path.join(saved_path, "ck_{}.pth".format(epoch + 1)))
 
 
 if __name__ == '__main__':
