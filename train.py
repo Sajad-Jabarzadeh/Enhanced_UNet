@@ -107,6 +107,7 @@ def train():
 
         if ((epoch + 1) % opt.ckpt_period == 0): 
             torch.save(model.state_dict(), os.path.join(saved_path, "ck_{}.pth".format(epoch + 1)))
+            # torch.save(model.state_dict(), os.path.join(saved_path, "ck_{}.pth".format(opt.nEpoch)))
 
 
 if __name__ == '__main__':
