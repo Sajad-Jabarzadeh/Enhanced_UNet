@@ -13,7 +13,8 @@ def generate_model(opt):
     if opt.load_ckpt is not None:
         model_dict = model.state_dict()
         #load_ckpt_path = os.path.join('./checkpoints/exp'+str(opt.expID)+'/', opt.load_ckpt + '.pth')
-        load_ckpt_path = os.path.join('./checkpoints/exp-cvcframe/', 'ck_'+ str(opt.load_ckpt) + '.pth')
+        # load_ckpt_path = os.path.join('./checkpoints/exp-cvcframe/', 'ck_'+ str(opt.load_ckpt) + '.pth')
+        load_ckpt_path = os.path.join(opt.load_ckpt)
         print(load_ckpt_path)
         assert os.path.isfile(load_ckpt_path), 'No checkpoint found.'
         print('Loading checkpoint......')
